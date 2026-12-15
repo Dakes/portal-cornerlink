@@ -6,9 +6,12 @@ Control Nether portal linking by placing glazed terracotta at portal corners. Po
 **This version**: Minecraft 26.x on **Fabric and NeoForge**, with performance improvements (4-8x faster portal matching)
 
 > Minecraft 26.x is unobfuscated, so this branch uses Mojang's official mappings rather than Yarn
-> and requires Java 25. The jars are built against 26.3 but load on all of 26.x, since the vanilla
-> portal APIs they bind to are unchanged across those versions. The `1.21.10` branch remains for
-> older versions; a jar built for 1.21.x will not load on 26.x, and vice versa.
+> and requires Java 25. These jars target **Minecraft 26.4.x**. A single jar can no longer span
+> 26.x: 26.4 changed the type of `PoiTypes.NETHER_PORTAL` from `ResourceKey` to `Holder`, and
+> without intermediary mappings the jar is bound to that exact field type, so a 26.3 build fails on
+> 26.4 and a 26.4 build on 26.3. Use the `26.3` build for 26.1 - 26.3. The `1.21.10` and
+> `backport/*` branches remain for 1.21.x; a jar built for 1.21.x will not load on 26.x, and vice
+> versa.
 
 ## How It Works
 
@@ -47,8 +50,8 @@ differ. They are kept in `common` and must stay in sync:
 ```
 
 Output:
-- `fabric/build/libs/dakes_cornerlink-fabric-26.3-1.1.0.jar`
-- `neoforge/build/libs/dakes_cornerlink-neoforge-26.3-1.1.0.jar`
+- `fabric/build/libs/dakes_cornerlink-fabric-26.4-1.1.0.jar`
+- `neoforge/build/libs/dakes_cornerlink-neoforge-26.4-1.1.0.jar`
 
 ### Development
 
@@ -69,12 +72,12 @@ nix develop  # Enter dev environment with JDK 25 and Gradle
 
 ## Requirements
 
-- Minecraft 26.1 – 26.x
+- Minecraft 26.4.x (26.4 and its hotfixes)
 - Java 25
-- **Fabric**: Fabric Loader ≥0.19.3 and **Fabric API**
-- **NeoForge**: NeoForge for 26.x (no extra dependencies). The 26.3 line is still beta upstream
-  (`26.3.0.7-beta` at the time of this build; the newest stable NeoForge, `26.2.0.88`, targets
-  26.2). The jar declares `loaderVersion [4,)`, so it loads on the stable 26.3 builds when they
+- **Fabric**: Fabric Loader ≥0.20.1 and **Fabric API**
+- **NeoForge**: NeoForge for 26.4 (no extra dependencies). The 26.4 line is still beta upstream
+  (`26.4.0.34-beta` at the time of this build; the newest stable NeoForge, `26.3.0.119`, targets
+  26.3). The jar declares `loaderVersion [4,)`, so it loads on the stable 26.4 builds when they
   land without being rebuilt.
 
 Fabric API is required on Fabric only: its resource loader is what makes the `cornerlink` block tag

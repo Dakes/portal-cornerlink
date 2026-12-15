@@ -2,7 +2,30 @@
 
 ## Unreleased
 
-### Other
+### Minecraft 26.4
+
+- Updated to Minecraft 26.4: NeoForm `26.4-1`, Fabric API `0.169.4+26.4`, NeoForge
+  `26.4.0.34-beta` (26.4 is beta-only upstream so far). Build tooling: Loom 1.19.7 (1.17.19
+  fails to set up 26.4 with `NumberFormatException: For input string: "3-mojang"`), which in
+  turn needs Gradle 9.9.3.
+- **The jars now target Minecraft 26.4.x only** (`~26.4` on Fabric, `[26.4,26.5)` on
+  NeoForge) instead of all of 26.x. 26.4 changed `PoiTypes.NETHER_PORTAL` from a
+  `ResourceKey<PoiType>` to a `Holder<PoiType>`. The source compiles against both, but a 26.x
+  jar is bound to the exact field type, so a jar built for one side fails on the other.
+  Use the 26.3 build on 26.1 - 26.3.
+- Fabric now requires Fabric Loader 0.20.1 or newer. Fabric API for 26.4 needs 0.20.0 or
+  newer anyway.
+- No source changes.
+- Verified on real (non-dev) servers with the built jars: Fabric 26.4, NeoForge
+  26.4.0.34-beta and Fabric 26.4.1-rc-3. On each, an arrow through a portal with white corners
+  exits the matching portal 12 blocks out instead of the nearer decoy, and the same rig with
+  the corners removed falls back to vanilla. A portal's chunk ticket re-loads a force-unloaded
+  destination, and a minecart rides through to the matching portal. Negative checks: the 26.3
+  jar boots on 26.4 but crashes the server on the first linked portal (`NoSuchFieldError:
+  PoiTypes ... ResourceKey NETHER_PORTAL`), and the 26.4 jar is refused at startup on 26.3
+  ("requires any version between 26.4 (inclusive) and 26.5- (exclusive)").
+
+### Minecraft 26.3
 
 - Updated to Minecraft 26.3: NeoForm `26.3-1`, Fabric API `0.161.0+26.3`, NeoForge
   `26.3.0.7-beta` (26.3 is beta-only upstream so far). ModDevGradle moved to 2.0.147 - the
