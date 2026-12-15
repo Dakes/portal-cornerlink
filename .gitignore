@@ -5,6 +5,8 @@ build/
 out/
 classes/
 
+jar/
+
 # eclipse
 
 *.launch
@@ -40,3 +42,10 @@ runs/
 .devenv/
 result
 result-*
+
+*.md
+!README.md
+!CHANGELOG.md
+
+*.sh
+
